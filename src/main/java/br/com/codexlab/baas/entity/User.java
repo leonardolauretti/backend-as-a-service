@@ -14,12 +14,12 @@ public class User {
 
     private String email;
 
-    private Boolean email_verified;
+    private Boolean email_verified = false;
 
     private String phone;
 
-    private Boolean phone_verified;
-
+    private Boolean phone_verified = false;
+    
     private String password;
 
     private String name;
