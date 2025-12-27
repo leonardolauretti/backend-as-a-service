@@ -1,28 +1,36 @@
 package br.com.codexlab.baas.dto;
 
-import java.util.Date;
+import java.time.Instant;
+
+import br.com.codexlab.baas.service.TokenService.TokenDetails;
 
 public class LoginResponseDTO {
 
-    private final String token;
-    private final Date createdAt;
-    private final Date expiresAt;
+    private final String refreshToken;
+    private final String accessToken;
+    private final Instant createdAt;
+    private final Instant expiresAt;
 
-    public LoginResponseDTO(String token, Date createdAt, Date expiresAt) {
-        this.token = token;
-        this.createdAt = createdAt;
-        this.expiresAt = expiresAt;
+    public LoginResponseDTO(TokenDetails accessTokenDetails, TokenDetails refreshTokenDetails) {
+        this.refreshToken = refreshTokenDetails.token();
+        this.accessToken = accessTokenDetails.token();
+        this.createdAt = accessTokenDetails.createdAt();
+        this.expiresAt = accessTokenDetails.expiresAt();
     }
 
-    public String getToken() {
-        return token;
+    public String getRefreshToken() {
+        return refreshToken;
     }
 
-    public Date getCreatedAt() {
+    public String getAccessToken() {
+        return accessToken;
+    }
+
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public Date getExpiresAt() {
+    public Instant getExpiresAt() {
         return expiresAt;
     }
 }

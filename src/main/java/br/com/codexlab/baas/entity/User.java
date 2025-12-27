@@ -1,5 +1,6 @@
 package br.com.codexlab.baas.entity;
 
+import java.util.List;
 import java.util.UUID;
 
 import jakarta.persistence.*;
@@ -29,6 +30,9 @@ public class User {
     private String family_name;
 
     private String picture_url;
+
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<RefreshToken> refresh_tokens;
 
     // getters and setters
 
